@@ -18,46 +18,18 @@
 ## Attack Path
 
 ```mermaid
-flowchart TD
-    A[Website Reconnaissance] --> B[Discover GCP Storage Bucket]
-    B --> C[Bucket Listing Denied]
-    C --> D[Object Discovery with FFUF]
-    D --> E[Download Encrypted Backup]
-    E --> F[Generate Wordlist with CeWL]
-    F --> G[Extract Hash with 7z2john]
-    G --> H[Password Recovery with Hashcat]
-    H --> I[Customer PII Exposure]
+graph TD
+    A["Website Reconnaissance"] --> B["Discover GCP Storage Bucket"]
+    B --> C["Bucket Listing Denied"]
+    C --> D["Object Discovery with FFUF"]
+    D --> E["Download Encrypted Backup"]
+    E --> F["Generate Wordlist with CeWL"]
+    F --> G["Extract Hash with 7z2john"]
+    G --> H["Password Recovery with Hashcat"]
+    H --> I["Customer PII Exposure"]
 
-    style C fill:#b45309,color:#fff
-    style I fill:#b91c1c,color:#fff
-```## Attack Path
-
-```text
-Website Reconnaissance
-        |
-        v
-GCP Bucket Discovery
-        |
-        v
-Bucket Listing Denied
-        |
-        v
-FFUF Object Discovery
-        |
-        v
-Download Backup Archive
-        |
-        v
-CeWL Wordlist Generation
-        |
-        v
-7z2john Hash Extraction
-        |
-        v
-Hashcat Password Recovery
-        |
-        v
-Customer PII Exposure
+    style C fill:#b45309,color:#ffffff
+    style I fill:#b91c1c,color:#ffffff
 ```
 
 ## GCP Commands
@@ -91,12 +63,9 @@ Customer PII Exposure
 
 - Hash mode `11600` = 7-Zip
 - Attack mode `0` = Dictionary attack
-- Remove the `filename:` prefix from 7z2john output
-  for Hashcat compatibility.
+- Remove the `filename:` prefix from 7z2john output for Hashcat compatibility.
 - `--show` displays recovered passwords.
-- Default Linux potfile location:
-
-  `~/.local/share/hashcat/hashcat.potfile`
+- Default Linux potfile location: `~/.local/share/hashcat/hashcat.potfile`
 
 ## MITRE ATT&CK
 
